@@ -61,6 +61,11 @@ class ExperienceResource extends Resource
                 ->disk('public')
                 ->directory('experiences/logos')
                 ->maxSize(2048),
+            TextInput::make('url')
+                ->label(__('Website'))
+                ->url()
+                ->maxLength(2048)
+                ->helperText(__('Optional. Linked from the company name in the resume PDF.')),
             LocaleTabs::for(fn (string $locale) => [
                 Textarea::make("summary.{$locale}")
                     ->label(__('Summary'))
@@ -102,6 +107,10 @@ class ExperienceResource extends Resource
                         ->helperText(__('Leave empty if currently in this role.')),
                     Toggle::make('in_progress')
                         ->label(__('Current')),
+                    TextInput::make('tech_highlight')
+                        ->label(__('Main technologies (resume)'))
+                        ->maxLength(255)
+                        ->helperText(__('Shown next to the dates in the resume PDF. Leave empty to use the first ones of the tech stack.')),
                     LocaleTabs::for(fn (string $locale) => [
                         Textarea::make("description.{$locale}")
                             ->label(__('Description'))

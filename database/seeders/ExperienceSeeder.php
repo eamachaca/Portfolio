@@ -30,8 +30,8 @@ class ExperienceSeeder extends Seeder
                     [
                         'role' => 'Ssr. Backend Engineer',
                         'start_date' => '2022-07-01',
-                        'end_date' => null,
-                        'in_progress' => true,
+                        'end_date' => '2026-12-01',
+                        'in_progress' => false,
                         'description' => null,
                         'highlights' => [
                             'Work with scrappers, using proxies and improving the infrastructure.',
@@ -141,11 +141,21 @@ class ExperienceSeeder extends Seeder
             ],
         ];
 
+        $content = require database_path('data/resume_content.php');
+        $bilingual = fn (string $en): array => array_filter(['en' => $en, 'es' => $content['es'][$en] ?? null]);
+
         foreach ($jobs as $job) {
+            foreach ($job['levels'] as &$level) {
+                $level['highlights'] = array_map($bilingual, $level['highlights']);
+                $level['tech_highlight'] = $content['tech_highlights'][$job['company']][$level['role']] ?? null;
+            }
+            unset($level);
+
             Experience::updateOrCreate(
                 ['owner_id' => $owner->id, 'company' => $job['company']],
                 [
-                    'summary' => $job['summary'],
+                    'summary' => $bilingual($job['summary']),
+                    'url' => $content['company_urls'][$job['company']] ?? null,
                     'tech_stack' => $job['tech_stack'],
                     'sort_order' => $job['sort_order'],
                     'levels' => $job['levels'],

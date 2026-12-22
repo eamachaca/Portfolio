@@ -32,6 +32,7 @@ class UserSeeder extends Seeder
                 'avatar' => 'avatars/eduardo-machaca.jpg',
                 'active_locales' => ['en', 'es'],
                 'default_locale' => 'en',
+                'resume_settings' => (require database_path('data/resume_content.php'))['settings'],
                 'email_verified_at' => now(),
 
                 'hero_tag' => 'WEB APPS / LARAVEL / AUTOMATION',

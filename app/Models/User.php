@@ -56,6 +56,7 @@ class User extends Authenticatable implements FilamentUser
         'bio',
         'avatar',
         'resume',
+        'resume_settings',
         'active_locales',
         'default_locale',
         'hero_tag',
@@ -93,6 +94,7 @@ class User extends Authenticatable implements FilamentUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'active_locales' => 'array',
+            'resume_settings' => 'array',
         ];
     }
 

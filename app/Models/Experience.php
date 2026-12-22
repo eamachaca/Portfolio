@@ -20,6 +20,7 @@ class Experience extends Model
         'company',
         'slug',
         'logo',
+        'url',
         'summary',
         'tech_stack',
         'levels',

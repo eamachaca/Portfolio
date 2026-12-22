@@ -16,6 +16,7 @@ class Study extends Model
     protected $fillable = [
         'owner_id',
         'institution',
+        'location',
         'title',
         'field',
         'description',

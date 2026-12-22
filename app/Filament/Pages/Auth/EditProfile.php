@@ -65,13 +65,6 @@ class EditProfile extends BaseEditProfile
                     ->label(__('Bio'))
                     ->rows(5)
                     ->columnSpanFull(),
-                FileUpload::make("resume.{$locale}")
-                    ->label(__('Resume (PDF)'))
-                    ->helperText(__('Downloadable CV shown next to the hero in this language.'))
-                    ->disk('public')
-                    ->directory('resumes')
-                    ->acceptedFileTypes(['application/pdf'])
-                    ->maxSize(5120),
             ]),
             Section::make(__('Social links'))
                 ->description(__('Profiles and contact links shown in the menu of your portfolio. Each one must point to a network from the catalog; create a new one if it is not there.'))

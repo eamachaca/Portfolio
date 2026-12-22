@@ -30,7 +30,8 @@ Todo lo del usuario lleva `owner_id` (FK a `users`). Excepción:
 
 ### `users`
 Campos base + `full_name` (nullable), `username` (login), `headline`,
-`bio`, `avatar`, `resume` (PDF), `active_locales` (json), `default_locale`
+`bio`, `avatar`, `resume` (PDF propio por locale, opcional),
+`resume_settings` (json, ver § 5.1), `active_locales` (json), `default_locale`
 (string). Implementa `FilamentUser`; `canAccessPanel()` devuelve `true`
 para cualquier autenticado en el MVP. Login del admin es por `username`
 (no email — ver `App\Filament\Pages\Auth\Login`). Los social links viven
@@ -216,7 +217,7 @@ se marcan como leídos al abrir el detalle. No hay envío por email aún
 - Profile custom (`App\Filament\Pages\Auth\EditProfile`): extiende
   Filament añadiendo `username` (disabled + dehydrated:false — login key
   inmutable post-creación), `headline`, `bio`, `avatar` (FileUpload con
-  editor), `resume` (FileUpload PDF, max 5 MB, `storage/resumes/`),
+  editor),
   **Social links** (Repeater sobre la relación `socialLinks` — Select
   network + TextInput url; el Select tiene `createOptionForm` que abre
   modal name + icon upload para crear networks nuevas al vuelo, con
@@ -224,7 +225,7 @@ se marcan como leídos al abrir el detalle. No hay envío por email aún
   baneado), y una Section **"Languages"** con `active_locales`
   (CheckboxList) y `default_locale` (Select condicionado al subset
   activo). Ancho `Width::FiveExtraLarge` para que los Tabs por locale
-  tengan espacio. Los campos `headline`, `bio`, `resume` viven dentro
+  tengan espacio. Los campos `headline`, `bio` viven dentro
   de `LocaleTabs::for(...)`.
 - **Cambio de password**: NO está inline en el form. Header action
   "Change password" (ícono `OutlinedKey`) abre un modal con
@@ -330,6 +331,7 @@ Rutas en `routes/web.php`:
 | Ruta | Nombre | Handler |
 |------|--------|---------|
 | `GET /` | `home` | `PortfolioController@home` |
+| `GET /resume` | `resume.download` | `ResumeController@download` |
 | `GET /projects` | `projects.index` | `ProjectController@index` |
 | `GET /experiences/{slug}` | `experiences.show` | `ExperienceController@show` |
 | `GET /blog` | `posts.index` | `PostController@index` |
@@ -350,9 +352,8 @@ otras plantillas más adelante — ver `NEXT-STEPS.md` § Multi-theme.
 - `home.blade.php` — secciones: INTRO, ABOUT, RESUME (Experience grande +
   Education compacto), SERVICES, SKILLS, PORTFOLIO, TESTIMONIALS, FAQ,
   BLOG, CONTACT (formulario funcional). Las secciones de testimonials,
-  faq y blog se ocultan si están vacías. El INTRO (hero) muestra botón
-  "Download CV" al lado de "Get in touch" cuando el owner tiene un PDF
-  cargado en `users.resume` para el locale actual.
+  faq y blog se ocultan si están vacías. El INTRO (hero) muestra primero
+  el botón "Download Resume" / "Descargar CV" y después "Get in touch".
 - `projects/index.blade.php` — listado completo.
 - `experiences/show.blade.php` — detalle empresa + projects shipped.
 - `posts/index.blade.php`, `posts/show.blade.php` — blog.
@@ -361,6 +362,22 @@ otras plantillas más adelante — ver `NEXT-STEPS.md` § Multi-theme.
   o `#Personal`, sub-apps y links.
 - `partials/theme-config.blade.php` — inyecta `config/theme.php` como
   globals JS antes de los scripts de ReFrame.
+
+## 5.1 CV descargable
+
+`GET /resume` descarga el CV en el locale del visitante. Si el owner subió un
+PDF propio para ese locale, sirve ese; si no, `App\Support\ResumePdf` lo genera
+con dompdf (`resources/views/pdf/resume.blade.php`, formato del CV original)
+desde los mismos datos del sitio. Nunca cae al PDF de otro idioma.
+
+Se configura en `/admin/resume` (`App\Filament\Pages\ResumeSettings`), que
+guarda `users.resume_settings`: `enabled`, `phone`, `location` y
+`content.{locale}` con `button_label`, `summary` (vacío = bio) y `skills`
+(grupos con una línea "Nivel: elementos" cada uno; vacío = skills del sitio).
+El teléfono no va en seeders ni migraciones porque el repo es público.
+
+Campos que solo usa el CV: `experiences.url`, `levels.*.tech_highlight`,
+`studies.location`. Contenido inicial en `database/data/resume_content.php`.
 
 ## 6. Imágenes
 

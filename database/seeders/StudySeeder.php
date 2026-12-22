@@ -23,6 +23,7 @@ class StudySeeder extends Seeder
                 'title' => 'Bachelor of Informatics Engineering',
             ],
             [
+                'location' => 'Santa Cruz, Bolivia',
                 'field' => 'Informatics Engineering',
                 'description' => 'Bachelor degree in Informatics Engineering. '
                     . 'Universidad Autónoma Gabriel René Moreno (UAGRM), '

@@ -54,6 +54,9 @@ class StudyResource extends Resource
                 ->label(__('Institution'))
                 ->required()
                 ->maxLength(255),
+            TextInput::make('location')
+                ->label(__('Location'))
+                ->maxLength(255),
             LocaleTabs::for(fn (string $locale) => [
                 TextInput::make("title.{$locale}")
                     ->label(__('Degree / Title'))
