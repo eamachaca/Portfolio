@@ -352,8 +352,9 @@ otras plantillas más adelante — ver `NEXT-STEPS.md` § Multi-theme.
 - `home.blade.php` — secciones: INTRO, ABOUT, RESUME (Experience grande +
   Education compacto), SERVICES, SKILLS, PORTFOLIO, TESTIMONIALS, FAQ,
   BLOG, CONTACT (formulario funcional). Las secciones de testimonials,
-  faq y blog se ocultan si están vacías. El INTRO (hero) muestra primero
-  el botón "Download Resume" / "Descargar CV" y después "Get in touch".
+  faq y blog se ocultan si están vacías. El botón "Download Resume" /
+  "Descargar CV" vive en el layout: fijo debajo de la foto (en móvil, fijo
+  abajo de la pantalla), visible en todas las páginas del front.
 - `projects/index.blade.php` — listado completo.
 - `experiences/show.blade.php` — detalle empresa + projects shipped.
 - `posts/index.blade.php`, `posts/show.blade.php` — blog.
